@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A gallery of encounters</title>
-<meta name="description" content="Short cases on generative AI and cultural representation.">
 <style>
   :root {
     --paper: #f7f4ee;
@@ -13,7 +12,6 @@
     --muted: #5c574f;
     --line: #ddd6c9;
     --accent: #8a3b12;
-    --accent-soft: #f3e6dc;
     --focus: #1a5fb4;
     --radius: 10px;
   }
@@ -25,44 +23,22 @@
     color: var(--ink);
     font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
-  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
-  h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
-  .intro { color: var(--muted); max-width: 46rem; margin: 0 0 1.75rem; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
+  h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1.5rem; }
 
-  .controls { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: 1.5rem; }
-  .search { flex: 1 1 260px; max-width: 360px; }
-  .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .search input {
-    width: 100%; font: inherit; padding: .55rem .8rem;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
-  .tags legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tag-btn {
-    font: inherit; font-size: .9rem; padding: .35rem .85rem; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
-  }
-  .tag-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .status { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
-
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .card {
     display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: inherit;
-    transition: transform .15s ease, box-shadow .15s ease;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(40, 30, 20, .12); }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(40, 30, 20, .12); border-color: var(--accent); }
   .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--line); }
   .card .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-  .kicker { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  .card h2 { font-size: 1.25rem; margin: 0; }
+  .card h2 { font-size: 1.2rem; margin: 0; }
   .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .card .more { margin-top: auto; padding-top: .4rem; font-size: .9rem; font-weight: 600; color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .chip { font-size: .75rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .55rem; border-radius: 999px; }
-  .empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -74,7 +50,7 @@
   dialog::backdrop { background: rgba(25, 20, 15, .55); }
   .dlg-inner { padding: 1.5rem 1.75rem 1.75rem; }
   dialog img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
-  dialog h2 { font-size: 1.6rem; margin: .35rem 0 1rem; }
+  dialog h2 { font-size: 1.5rem; margin: 0 0 1rem; }
   dialog .text p { margin: 0 0 1rem; }
   .credit { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; margin-top: 1.25rem; }
   .credit a { color: inherit; }
@@ -86,10 +62,7 @@
   }
 
   .closing { margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
-  .closing h2 { font-size: 1.35rem; margin: 0 0 .6rem; }
   .closing p { margin: 0; }
-  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
-  footer a { color: inherit; }
 
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
@@ -97,28 +70,10 @@
 <body>
 <main class="wrap">
   <h1>A gallery of encounters</h1>
-  <p class="intro">Short cases where generative AI meets cultural representation. Open each encounter, read it, and think about who is being summarized, by whom, and from which images.</p>
-
-  <div class="controls">
-    <div class="search">
-      <label for="q">Search encounters</label>
-      <input id="q" type="search" placeholder="Search encounters…" autocomplete="off">
-    </div>
-    <fieldset class="tags" id="tags">
-      <legend>Filter by theme</legend>
-    </fieldset>
-  </div>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
   <ul class="grid" id="grid"></ul>
-
-  <section class="closing" aria-label="Summary">
+  <section class="closing">
     <p>Five settings, one pattern: AI supplies representations quickly and at scale, drawing on what already circulates, and the people represented are rarely the people consulted. The sections that follow give this pattern a vocabulary - cultural shaping, flattening, incongruence - and a set of questions for investigating it. As you read, you might return to the case that feels closest to your own field, and to the one that feels furthest away; both are instructive.</p>
   </section>
-
-  <footer>
-    <p>The images deliberately show the setting of each case (a brochure rack, a shelf of proverb collections, a card catalogue, a greeting-card aisle, a game controller) rather than the cultures discussed, so the gallery does not repeat the flattening it describes.</p>
-    <p>Image credits appear inside each encounter.</p>
-  </footer>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
@@ -129,16 +84,13 @@
 <script>
 /* ======================================================================
    CONTENT — edit this list to add or change encounters.
-   Each encounter needs: id, title, kicker, teaser, tags, text (paragraphs).
-   image is optional: { src, alt, credit, creditUrl, license, licenseUrl }
+   Each encounter: id, title, text (a list of paragraphs), optional image.
+   The card shows the title, the image and the first sentence of the text.
    ====================================================================== */
 const ENCOUNTERS = [
   {
     id: "tourism",
-    kicker: "Tourism",
-    title: "Marketing a living culture",
-    teaser: "A regional tourism board asks generative AI to produce images and copy for a campaign. Nothing in the outputs is factually wrong.",
-    tags: ["Tourism", "Image generation"],
+    title: "Tourism: marketing a living culture",
     text: [
       "A regional tourism board asks generative AI to produce images and copy for a campaign: festival scenes, craft workshops, village streets. The outputs are polished, and nothing in them is factually wrong. But a culture marketed to visitors is a culture being summarized, and the summary is shaped by the images that already exist to be learned from.",
       "Festivals are reduced to their most photogenic moments; crafts appear without the makers; everyday life gives way to the brochure version. The concern is not only that an image is inaccurate. It is that the image circulates, shapes what visitors expect, and may come to shape what communities feel they must perform."
@@ -154,10 +106,7 @@ const ENCOUNTERS = [
   },
   {
     id: "folktales",
-    kicker: "Folktales",
-    title: "Illustrating stories that are not yours",
-    teaser: "A publisher commissions AI illustrations for a collection of folktales drawn from many countries.",
-    tags: ["Publishing", "Image generation"],
+    title: "Folktales: illustrating stories that are not yours",
     text: [
       "A publisher commissions AI illustrations for a collection of folktales drawn from many countries. The stories are public in one sense - printed in anthologies, taught in schools. The images are another matter: the system renders a trickster, a water spirit, or a grandmother's proverb in a single generic 'folkloric' register, blending motifs that no community would combine.",
       "Children who meet a story for the first time absorb the picture along with the words. Who may tell a story is a live question in many traditions; who may illustrate one has suddenly become one as well."
@@ -173,10 +122,7 @@ const ENCOUNTERS = [
   },
   {
     id: "heritage",
-    kicker: "Heritage metadata",
-    title: "Describing a culture's artefacts",
-    teaser: "A museum digitizes its collections and uses AI to generate descriptions, alt text, and translations.",
-    tags: ["Museums", "Text generation"],
+    title: "Heritage metadata: describing a culture's artefacts",
     text: [
       "A museum digitizes its collections and uses AI to generate descriptions, alt text, and translations. The work is genuinely useful: records become searchable, and materials become available to people who could never visit. But classification is a cultural act.",
       "A system may file a sacred object as 'decoration', normalize a place name to its colonial spelling, or describe a community's practice in terms the community would not use. Catalogue records look neutral - they are lists, after all - but they decide what a thing is called, and descriptions persist long after curators have moved on."
@@ -192,10 +138,7 @@ const ENCOUNTERS = [
   },
   {
     id: "greeting-cards",
-    kicker: "Greeting cards",
-    title: "One festive image for many festivals",
-    teaser: "A greeting-card company generates artwork for the year's celebrations. Each output is festive, and each is slightly off.",
-    tags: ["Commerce", "Image generation"],
+    title: "Greeting cards: one festive image for many festivals",
     text: [
       "A greeting-card company generates artwork for the year's celebrations. The Diwali card borrows a palette from Lunar New Year; the Eid design carries a motif that belongs to neither. Each output is festive, and each is slightly off.",
       "Conflation like this is cultural flattening in miniature: the designs are 'diverse' in aggregate and generic in particular. A card is a small thing - but small things are how many people first encounter celebrations that are not their own."
@@ -211,10 +154,7 @@ const ENCOUNTERS = [
   },
   {
     id: "games",
-    kicker: "Games",
-    title: "Fantasy worlds from real parts",
-    teaser: "A game studio uses AI to brainstorm cultures for a fantasy world. The outputs are vivid - and none of them quite invented.",
-    tags: ["Games", "Image generation", "Text generation"],
+    title: "Games: fantasy worlds from real parts",
     text: [
       "A game studio uses AI to brainstorm cultures for a fantasy world. The outputs are vivid: architecture, regalia, belief systems - all apparently original, none of them quite invented. Designers can often trace each element to a real community, recombined without consent or credit.",
       "Millions of players then form their sense of what a culture looks like from the blend. Fiction has always borrowed; the question is what changes when the borrowing is automated and delivered at scale."
@@ -234,55 +174,23 @@ const ENCOUNTERS = [
    Code below here does not need editing.
    ====================================================================== */
 const grid = document.getElementById("grid");
-const q = document.getElementById("q");
-const tagsBox = document.getElementById("tags");
-const statusEl = document.getElementById("status");
 const dlg = document.getElementById("dlg");
 const dlgContent = document.getElementById("dlg-content");
-let activeTag = null;
 let lastOpener = null;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const firstSentence = t => (t.match(/^.*?[.!?](?=\s|$)/) || [t])[0];
 
-function buildTags() {
-  const all = [...new Set(ENCOUNTERS.flatMap(e => e.tags || []))].sort();
-  const names = ["All", ...all];
-  tagsBox.insertAdjacentHTML("beforeend", names.map(t =>
-    `<button type="button" class="tag-btn" data-tag="${esc(t)}" aria-pressed="${t === "All"}">${esc(t)}</button>`).join(""));
-  tagsBox.addEventListener("click", e => {
-    const b = e.target.closest(".tag-btn");
-    if (!b) return;
-    activeTag = b.dataset.tag === "All" ? null : b.dataset.tag;
-    tagsBox.querySelectorAll(".tag-btn").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    render();
-  });
-}
-
-function matches(e) {
-  if (activeTag && !(e.tags || []).includes(activeTag)) return false;
-  const term = q.value.trim().toLowerCase();
-  if (!term) return true;
-  return [e.title, e.kicker, e.teaser, ...(e.tags || []), ...e.text].join(" ").toLowerCase().includes(term);
-}
-
-function render() {
-  const list = ENCOUNTERS.filter(matches);
-  grid.innerHTML = list.length ? list.map(e => `
-    <li>
-      <button type="button" class="card" data-id="${esc(e.id)}" aria-haspopup="dialog">
-        ${e.image ? `<img src="${esc(e.image.src)}" alt="" loading="lazy">` : ""}
-        <span class="body">
-          <span class="kicker">${esc(e.kicker || "")}</span>
-          <h2>${esc(e.title)}</h2>
-          <p>${esc(e.teaser)}</p>
-          <span class="chips">${(e.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</span>
-          <span class="more" aria-hidden="true">Read encounter →</span>
-        </span>
-      </button>
-    </li>`).join("")
-    : `<li class="empty">No encounters match. Try another search or theme.</li>`;
-  statusEl.textContent = `Showing ${list.length} of ${ENCOUNTERS.length} encounters`;
-}
+grid.innerHTML = ENCOUNTERS.map(e => `
+  <li>
+    <button type="button" class="card" data-id="${esc(e.id)}" aria-haspopup="dialog">
+      ${e.image ? `<img src="${esc(e.image.src)}" alt="" loading="lazy">` : ""}
+      <span class="body">
+        <h2>${esc(e.title)}</h2>
+        <p>${esc(firstSentence(e.text[0]))}</p>
+      </span>
+    </button>
+  </li>`).join("");
 
 function open(id, opener) {
   const e = ENCOUNTERS.find(x => x.id === id);
@@ -292,15 +200,13 @@ function open(id, opener) {
   dlgContent.innerHTML = `
     ${img ? `<img src="${esc(img.src)}" alt="${esc(img.alt)}">` : ""}
     <div class="dlg-inner">
-      <span class="kicker">${esc(e.kicker || "")}</span>
       <h2 id="dlg-title">${esc(e.title)}</h2>
       <div class="text">${e.text.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-      ${img && img.credit ? `<p class="credit">Image: <a href="${esc(img.creditUrl)}">${esc(img.credit)}</a>${img.license ? `. Licensed under <a href="${esc(img.licenseUrl)}">${esc(img.license)}</a>.` : ""}</p>` : ""}
+      ${img && img.credit ? `<p class="credit">Image: <a href="${esc(img.creditUrl)}" target="_blank" rel="noopener">${esc(img.credit)}</a>${img.license ? `. Licensed under <a href="${esc(img.licenseUrl)}" target="_blank" rel="noopener">${esc(img.license)}</a>.` : ""}</p>` : ""}
     </div>`;
   dlg.showModal();
   dlg.scrollTop = 0;
   document.getElementById("close").focus();
-  history.replaceState(null, "", "#" + id);
 }
 
 grid.addEventListener("click", e => {
@@ -309,15 +215,8 @@ grid.addEventListener("click", e => {
 });
 document.getElementById("close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); // click on backdrop
-dlg.addEventListener("close", () => {
-  history.replaceState(null, "", location.pathname + location.search);
-  if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
-  else { const c = grid.querySelector(`[data-id="${CSS.escape(location.hash.slice(1))}"]`); if (c) c.focus(); }
-});
-q.addEventListener("input", render);
+dlg.addEventListener("close", () => { if (lastOpener && document.contains(lastOpener)) lastOpener.focus(); });
 
-buildTags();
-render();
 // Deep links: index.html#tourism opens that encounter directly.
 if (location.hash) {
   const id = decodeURIComponent(location.hash.slice(1));

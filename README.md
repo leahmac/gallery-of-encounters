@@ -6,12 +6,12 @@ An Information Wall of short cases on generative AI and cultural representation.
 
 ## Editing
 
-Open `index.html` and edit the `ENCOUNTERS` list near the top of the `<script>` section. Each encounter has an `id`, `kicker`, `title`, `teaser`, `tags`, `text` (a list of paragraphs) and an optional `image`. Tag filter buttons are built from the tags automatically. Link straight to one encounter with `#id`, e.g. `…/gallery-of-encounters/#tourism`.
+Open `index.html` and edit the `ENCOUNTERS` list near the top of the `<script>` section. Each encounter has an `id`, a `title`, `text` (a list of paragraphs) and an optional `image`. Cards show the title, image and first sentence; the full text opens on click. Link straight to one encounter with `#id`, e.g. `…/gallery-of-encounters/#tourism`.
 
 ## Embedding
 
 ```html
-<iframe src="https://lucwrite.github.io/gallery-of-encounters/" width="100%" height="700" title="A gallery of encounters"></iframe>
+<iframe src="https://lucwrite.github.io/gallery-of-encounters/" width="100%" height="800" title="A gallery of encounters"></iframe>
 ```
 
 ## Image credits
