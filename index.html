@@ -85,6 +85,9 @@
     cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); z-index: 1;
   }
 
+  .closing { margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
+  .closing h2 { font-size: 1.35rem; margin: 0 0 .6rem; }
+  .closing p { margin: 0; }
   footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { color: inherit; }
 
@@ -108,8 +111,12 @@
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <ul class="grid" id="grid"></ul>
 
+  <section class="closing" aria-label="Summary">
+    <p>Five settings, one pattern: AI supplies representations quickly and at scale, drawing on what already circulates, and the people represented are rarely the people consulted. The sections that follow give this pattern a vocabulary - cultural shaping, flattening, incongruence - and a set of questions for investigating it. As you read, you might return to the case that feels closest to your own field, and to the one that feels furthest away; both are instructive.</p>
+  </section>
+
   <footer>
-    <p>The images deliberately show the setting of each case (a brochure rack, a shelf of proverb collections) rather than the cultures discussed, so the gallery does not repeat the flattening it describes.</p>
+    <p>The images deliberately show the setting of each case (a brochure rack, a shelf of proverb collections, a card catalogue, a greeting-card aisle, a game controller) rather than the cultures discussed, so the gallery does not repeat the flattening it describes.</p>
     <p>Image credits appear inside each encounter.</p>
   </footer>
 </main>
@@ -162,6 +169,63 @@ const ENCOUNTERS = [
       creditUrl: "https://commons.wikimedia.org/wiki/File:Paremiography_books.JPG",
       license: "CC BY-SA 3.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    id: "heritage",
+    kicker: "Heritage metadata",
+    title: "Describing a culture's artefacts",
+    teaser: "A museum digitizes its collections and uses AI to generate descriptions, alt text, and translations.",
+    tags: ["Museums", "Text generation"],
+    text: [
+      "A museum digitizes its collections and uses AI to generate descriptions, alt text, and translations. The work is genuinely useful: records become searchable, and materials become available to people who could never visit. But classification is a cultural act.",
+      "A system may file a sacred object as 'decoration', normalize a place name to its colonial spelling, or describe a community's practice in terms the community would not use. Catalogue records look neutral - they are lists, after all - but they decide what a thing is called, and descriptions persist long after curators have moved on."
+    ],
+    image: {
+      src: "images/heritage.jpg",
+      alt: "Rows of dark wooden card catalogue drawers, each with a small brass label holder and handle.",
+      credit: "Carolina Prysyazhnyuk, “Card catalogue drawers” (2014), via Wikimedia Commons",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Card_catalogue_drawers.jpg",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    id: "greeting-cards",
+    kicker: "Greeting cards",
+    title: "One festive image for many festivals",
+    teaser: "A greeting-card company generates artwork for the year's celebrations. Each output is festive, and each is slightly off.",
+    tags: ["Commerce", "Image generation"],
+    text: [
+      "A greeting-card company generates artwork for the year's celebrations. The Diwali card borrows a palette from Lunar New Year; the Eid design carries a motif that belongs to neither. Each output is festive, and each is slightly off.",
+      "Conflation like this is cultural flattening in miniature: the designs are 'diverse' in aggregate and generic in particular. A card is a small thing - but small things are how many people first encounter celebrations that are not their own."
+    ],
+    image: {
+      src: "images/greeting-cards.jpg",
+      alt: "A long department-store aisle of greeting cards in wall racks, rows of pastel cards stretching into the distance.",
+      credit: "Coolcaesar, “Greetingcardsretaildisplay” (2005), via Wikimedia Commons",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Greetingcardsretaildisplay.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    id: "games",
+    kicker: "Games",
+    title: "Fantasy worlds from real parts",
+    teaser: "A game studio uses AI to brainstorm cultures for a fantasy world. The outputs are vivid - and none of them quite invented.",
+    tags: ["Games", "Image generation", "Text generation"],
+    text: [
+      "A game studio uses AI to brainstorm cultures for a fantasy world. The outputs are vivid: architecture, regalia, belief systems - all apparently original, none of them quite invented. Designers can often trace each element to a real community, recombined without consent or credit.",
+      "Millions of players then form their sense of what a culture looks like from the blend. Fiction has always borrowed; the question is what changes when the borrowing is automated and delivered at scale."
+    ],
+    image: {
+      src: "images/games.jpg",
+      alt: "Two hands holding a grey video game controller against a plain white background.",
+      credit: "Vu Hoang, “Hands holding video game controller” (2021), via Wikimedia Commons",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Hands_holding_video_game_controller_(50811892858).jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
     }
   }
 ];
