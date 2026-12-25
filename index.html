@@ -5,55 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A gallery of encounters</title>
 <style>
-  :root {
-    --paper: #f7f4ee;
-    --card: #ffffff;
-    --ink: #1f1d1a;
-    --muted: #5c574f;
-    --line: #ddd6c9;
-    --accent: #8a3b12;
-    --focus: #1a5fb4;
-    --radius: 10px;
+  :root { --card:#fff; --ink:#17252b; --muted:#435961; --line:#bdcfd1; --accent:#1d6675; --focus:#1d6675; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:white; font:16px/1.5 Arial,sans-serif; }
+  .wrap { max-width:1100px; padding:6px; margin:0 auto; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
+  .grid li:last-child:nth-child(odd) { grid-column:1/-1; width:calc(50% - 8px); justify-self:center; }
+  .card { width:100%; height:100%; display:grid; grid-template-columns:32% 1fr; padding:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:white; text-align:left; color:inherit; font:inherit; cursor:pointer; }
+  .card:hover,.card:focus-visible { background:#edf4f4; border-color:var(--accent); }
+  .card img { width:100%; height:100%; min-height:155px; object-fit:cover; }
+  .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+  .title { font-size:21px; line-height:1.28; font-weight:bold; color:#1d5662; }
+  .more { margin-top:auto; font-size:15px; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  dialog h2 { color:#123b50; line-height:1.28; }
+  @media(max-width:840px) {
+    .grid { grid-template-columns:1fr; gap:12px; }
+    .grid li:last-child:nth-child(odd) { width:100%; }
+    .card { grid-template-columns:28% 1fr; }
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  @media(max-width:480px) {
+    .card { grid-template-columns:1fr; }
+    .card img { height:145px; min-height:0; }
+    .body { padding:12px; }
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
-  h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1.5rem; }
-
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .card {
-    display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: inherit;
-    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(40, 30, 20, .12); border-color: var(--accent); }
-  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--line); }
-  .card .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-  .card h2 { font-size: 1.2rem; margin: 0; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   dialog {
     width: min(720px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem);
-    padding: 0; border: 0; border-radius: 14px; background: var(--card); color: var(--ink);
+    padding: 0; border: 0; border-radius: 6px; background: var(--card); color: var(--ink);
     box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
   }
-  dialog::backdrop { background: rgba(25, 20, 15, .55); }
+  dialog::backdrop { background: rgba(18, 59, 80, .54); }
   .dlg-inner { padding: 1.5rem 1.75rem 1.75rem; }
-  dialog img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
+  dialog img { width: 100%; max-height: 310px; object-fit: contain; background: #edf4f4; display: block; }
   dialog h2 { font-size: 1.5rem; margin: 0 0 1rem; }
   dialog .text p { margin: 0 0 1rem; }
-  .credit { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; margin-top: 1.25rem; }
-  .credit a { color: inherit; }
+  .credit { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: .75rem; margin-top: 1.25rem; }
+  .credit a { color: var(--accent); }
   .close {
     position: absolute; top: .75rem; right: .75rem;
     font: inherit; font-size: 1.4rem; line-height: 1; width: 2.4rem; height: 2.4rem;
@@ -61,19 +49,12 @@
     cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); z-index: 1;
   }
 
-  .closing { margin-top: 2.5rem; padding: 1.5rem 1.75rem; background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
-  .closing p { margin: 0; }
-
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>A gallery of encounters</h1>
+<main class="wrap" aria-label="A gallery of encounters">
   <ul class="grid" id="grid"></ul>
-  <section class="closing">
-    <p>In each scenario, AI enables people to produce and circulate representations quickly and at scale. Whose knowledge informs the result, whose interpretation becomes authoritative and what influence do the people represented have?</p>
-  </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
@@ -83,7 +64,7 @@
 
 <script>
 /* ======================================================================
-   CONTENT — edit this list to add or change encounters.
+   CONTENT - edit this list to add or change encounters.
    Each encounter: id, title, text (a list of paragraphs), optional image.
    The card shows the title, the image and the first sentence of the text.
    ====================================================================== */
@@ -98,7 +79,7 @@ const ENCOUNTERS = [
     image: {
       src: "images/tourism.jpg",
       alt: "A wooden rack of regional tourist brochures and guidebooks beside a vending machine in a visitor welcome centre.",
-      credit: "Andre Carrotflower, “Geneva, New York – Finger Lakes Welcome Center – Taste NY vending machines and tourist information brochures” (2022), via Wikimedia Commons",
+      credit: "Andre Carrotflower, “Geneva, New York - Finger Lakes Welcome Center - Taste NY vending machines and tourist information brochures” (2022), via Wikimedia Commons",
       creditUrl: "https://commons.wikimedia.org/wiki/File:Geneva,_New_York_-_21_-_Finger_Lakes_Welcome_Center_-_20220810_-_Taste_NY_vending_machines_and_tourist_information_brochures.jpg",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -186,8 +167,9 @@ grid.innerHTML = ENCOUNTERS.map(e => `
     <button type="button" class="card" data-id="${esc(e.id)}" aria-haspopup="dialog">
       ${e.image ? `<img src="${esc(e.image.src)}" alt="" loading="lazy">` : ""}
       <span class="body">
-        <h2>${esc(e.title)}</h2>
-        <p>${esc(firstSentence(e.text[0]))}</p>
+        <span class="title">${esc(e.title)}</span>
+        <span>${esc(firstSentence(e.text[0]))}</span>
+        <span class="more">Explore scenario</span>
       </span>
     </button>
   </li>`).join("");
